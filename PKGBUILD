@@ -17,8 +17,8 @@ prepare() {
 
     local pyver=$(python3 -c "import sys; print(f'{sys.version_info[0]}.{sys.version_info[1]}')")
 
-  # Force waf-light to use lib64/pythonX.Y/site-packages/waf
-  sed -i "s|w = test(i + '/lib/' + dirname)|w = test(i + '/lib64/python${pyver}/site-packages/waf')|" waf-light
+    # Force waf-light to use lib64/pythonX.Y/site-packages/waf
+    sed -i "s|w = test(i + '/lib/' + dirname)|w = test(i + '/lib64/python${pyver}/site-packages/waf')|" waf-light
 }
 
 build() {
